@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vefa Gayrimenkul - Yatırımda Güven, Evde Vefa</title>
+    <meta name="description" content="Vefa Gayrimenkul - Mohammed Çapar ile güvenilir emlak yatırımları, satış ve kiralama hizmetleri">
+    <meta name="keywords" content="emlak, gayrimenkul, yatırım, satış, kiralama, Mohammed Çapar">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        * {
+            scroll-behavior: smooth;
+        }
+        
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7), rgba(30,58,138,0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23001122" width="1200" height="600"/><polygon fill="%23002244" points="0,600 400,400 800,500 1200,300 1200,600"/><polygon fill="%23003366" points="0,600 300,450 600,520 900,380 1200,420 1200,600"/></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .gold-gradient {
+            background: linear-gradient(135deg, #ffd700, #ffed4e, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .carousel-container {
+            overflow: hidden;
+        }
+        
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-inter">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-black/90 backdrop-blur-sm z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="font-playfair text-2xl font-bold gold-gradient">
+                    Vefa Gayrimenkul
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-yellow-400 transition-colors" data-translate="nav-home">Ana Sayfa</a>
+                    <a href="#about" class="hover:text-yellow-400 transition-colors" data-translate="nav-about">Hakkımızda</a>
+                    <a href="#services" class="hover:text-yellow-400 transition-colors" data-translate="nav-services">Hizmetler</a>
+                    <a href="#listings" class="hover:text-yellow-400 transition-colors" data-translate="nav-listings">İlanlar</a>
+                    <a href="#contact" class="hover:text-yellow-400 transition-colors" data-translate="nav-contact">İletişim</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="language-switcher">
+                        <select id="languageSelect" class="bg-gray-800 text-white border border-yellow-400 rounded px-3 py-1 text-sm">
+                            <option value="tr">🇹🇷 TR</option>
+                            <option value="fa">🇮🇷 FA</option>
+                            <option value="ru">🇷🇺 RU</option>
+                        </select>
+                    </div>
+                    <button class="md:hidden text-white" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="font-playfair text-5xl md:text-7xl font-bold mb-6 fade-in">
+                <span class="gold-gradient">Vefa Gayrimenkul</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 fade-in" data-translate="hero-slogan">
+                Yatırımda Güven, Evde Vefa
+            </p>
+            <p class="text-lg mb-12 max-w-2xl mx-auto fade-in" data-translate="hero-description">
+                Mohammed Çapar ile güvenilir emlak yatırımları ve profesyonel hizmet
+            </p>
+            <button class="bg-gradient-to-r from-yellow-400 to-yellow-600 text-black px-8 py-4 rounded-full text-lg font-semibold hover:from-yellow-500 hover:to-yellow-700 transition-all duration-300 transform hover:scale-105 fade-in" onclick="scrollToSection('contact')" data-translate="hero-cta">
+                Bizimle İletişime Geçin
+            </button>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-yellow-400"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="font-playfair text-4xl md:text-5xl font-bold mb-8 gold-gradient fade-in" data-translate="about-title">
+                    Hakkımızda
+                </h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="fade-in">
+                        <div class="w-48 h-48 mx-auto mb-6 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-user-tie text-6xl text-black"></i>
+                        </div>
+                    </div>
+                    <div class="fade-in text-left">
+                        <h3 class="font-playfair text-2xl font-bold mb-4 text-yellow-400" data-translate="about-name">
+                            Mohammed Çapar
+                        </h3>
+                        <p class="text-gray-300 mb-6 leading-relaxed" data-translate="about-description">
+                            Emlak sektöründe uzun yılların deneyimi ile müşterilerimize güvenilir ve profesyonel hizmet sunuyoruz. Yatırım odaklı yaklaşımımız ile her müşterimizin ihtiyaçlarına özel çözümler üretiyoruz.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center p-4 bg-gray-700 rounded-lg">
+                                <div class="text-2xl font-bold text-yellow-400">500+</div>
+                                <div class="text-sm" data-translate="about-stat1">Mutlu Müşteri</div>
+                            </div>
+                            <div class="text-center p-4 bg-gray-700 rounded-lg">
+                                <div class="text-2xl font-bold text-yellow-400">10+</div>
+                                <div class="text-sm" data-translate="about-stat2">Yıl Deneyim</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="font-playfair text-4xl md:text-5xl font-bold text-center mb-16 gold-gradient fade-in" data-translate="services-title">
+                Hizmetlerimiz
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-800 p-8 rounded-lg text-center card-hover fade-in">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-home text-2xl text-black"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold mb-4 text-yellow-400" data-translate="service1-title">
+                        Emlak Satışı
+                    </h3>
+                    <p class="text-gray-300" data-translate="service1-desc">
+                        Geniş portföyümüzden size en uygun gayrimenkul seçeneklerini sunuyoruz.
+                    </p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-lg text-center card-hover fade-in">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-key text-2xl text-black"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold mb-4 text-yellow-400" data-translate="service2-title">
+                        Emlak Kiralama
+                    </h3>
+                    <p class="text-gray-300" data-translate="service2-desc">
+                        Kısa ve uzun vadeli kiralama seçenekleri ile ihtiyaçlarınıza uygun çözümler.
+                    </p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-lg text-center card-hover fade-in">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-chart-line text-2xl text-black"></i>
+                    </div>
+                    <h3 class="font-playfair text-xl font-bold mb-4 text-yellow-400" data-translate="service3-title">
+                        Yatırım Danışmanlığı
+                    </h3>
+                    <p class="text-gray-300" data-translate="service3-desc">
+                        Uzman ekibimizle en karlı yatırım fırsatlarını değerlendirin.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section id="listings" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="font-playfair text-4xl md:text-5xl font-bold text-center mb-16 gold-gradient fade-in" data-translate="listings-title">
+                Öne Çıkan İlanlar
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-900 rounded-lg overflow-hidden card-hover fade-in">
+                    <div class="h-48 bg-gradient-to-br from-blue-900 to-blue-700 flex items-center justify-center">
+                        <i class="fas fa-building text-4xl text-yellow-400"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold mb-2 text-yellow-400" data-translate="listing1-title">
+                            Lüks Daire - Beşiktaş
+                        </h3>
+                        <p class="text-gray-400 mb-2" data-translate="listing1-location">📍 Beşiktaş, İstanbul</p>
+                        <p class="text-2xl font-bold text-white mb-4">₺2.500.000</p>
+                        <p class="text-gray-300 mb-4 text-sm" data-translate="listing1-desc">
+                            Boğaz manzaralı, 3+1, 150m² lüks daire
+                        </p>
+                        <button class="w-full bg-yellow-400 text-black py-2 rounded font-semibold hover:bg-yellow-500 transition-colors" data-translate="listing-details">
+                            Detayları Gör
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-gray-900 rounded-lg overflow-hidden card-hover fade-in">
+                    <div class="h-48 bg-gradient-to-br from-green-900 to-green-700 flex items-center justify-center">
+                        <i class="fas fa-home text-4xl text-yellow-400"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold mb-2 text-yellow-400" data-translate="listing2-title">
+                            Villa - Büyükçekmece
+                        </h3>
+                        <p class="text-gray-400 mb-2" data-translate="listing2-location">📍 Büyükçekmece, İstanbul</p>
+                        <p class="text-2xl font-bold text-white mb-4">₺4.200.000</p>
+                        <p class="text-gray-300 mb-4 text-sm" data-translate="listing2-desc">
+                            Bahçeli, 4+2, 250m² müstakil villa
+                        </p>
+                        <button class="w-full bg-yellow-400 text-black py-2 rounded font-semibold hover:bg-yellow-500 transition-colors" data-translate="listing-details">
+                            Detayları Gör
+                        </button>
+                    </div>
+                </div>
+                <div class="bg-gray-900 rounded-lg overflow-hidden card-hover fade-in">
+                    <div class="h-48 bg-gradient-to-br from-purple-900 to-purple-700 flex items-center justify-center">
+                        <i class="fas fa-store text-4xl text-yellow-400"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-playfair text-xl font-bold mb-2 text-yellow-400" data-translate="listing3-title">
+                            Ticari Alan - Taksim
+                        </h3>
+                        <p class="text-gray-400 mb-2" data-translate="listing3-location">📍 Taksim, İstanbul</p>
+                        <p class="text-2xl font-bold text-white mb-4">₺1.800.000</p>
+                        <p class="text-gray-300 mb-4 text-sm" data-translate="listing3-desc">
+                            Ana cadde üzeri, 80m² ticari alan
+                        </p>
+                        <button class="w-full bg-yellow-400 text-black py-2 rounded font-semibold hover:bg-yellow-500 transition-colors" data-translate="listing-details">
+                            Detayları Gör
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="font-playfair text-4xl md:text-5xl font-bold text-center mb-16 gold-gradient fade-in" data-translate="testimonials-title">
+                Müşteri Yorumları
+            </h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="carousel-container relative">
+                    <div class="carousel-track" id="testimonialTrack">
+                        <div class="carousel-slide">
+                            <div class="bg-gray-800 p-8 rounded-lg text-center">
+                                <div class="text-yellow-400 text-4xl mb-4">★★★★★</div>
+                                <p class="text-gray-300 mb-6 italic" data-translate="testimonial1-text">
+                                    "Mohammed Bey ile çalışmak gerçekten keyifliydi. Profesyonel yaklaşımı ve güvenilirliği sayesinde hayalimizin evini bulduk."
+                                </p>
+                                <div class="font-semibold text-yellow-400" data-translate="testimonial1-name">- Ahmet Yılmaz</div>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="bg-gray-800 p-8 rounded-lg text-center">
+                                <div class="text-yellow-400 text-4xl mb-4">★★★★★</div>
+                                <p class="text-gray-300 mb-6 italic" data-translate="testimonial2-text">
+                                    "Yatırım danışmanlığı hizmeti mükemmeldi. Doğru yönlendirmeleri sayesinde karlı bir yatırım yaptım."
+                                </p>
+                                <div class="font-semibold text-yellow-400" data-translate="testimonial2-name">- Fatma Demir</div>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="bg-gray-800 p-8 rounded-lg text-center">
+                                <div class="text-yellow-400 text-4xl mb-4">★★★★★</div>
+                                <p class="text-gray-300 mb-6 italic" data-translate="testimonial3-text">
+                                    "Kiralama sürecinde her aşamada yanımızda oldular. Hızlı ve güvenilir hizmet aldık."
+                                </p>
+                                <div class="font-semibold text-yellow-400" data-translate="testimonial3-name">- Mehmet Özkan</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-yellow-400 text-black w-10 h-10 rounded-full hover:bg-yellow-500 transition-colors" onclick="previousTestimonial()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-yellow-400 text-black w-10 h-10 rounded-full hover:bg-yellow-500 transition-colors" onclick="nextTestimonial()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="flex justify-center mt-6 space-x-2">
+                    <button class="w-3 h-3 rounded-full bg-yellow-400 testimonial-dot active" onclick="goToTestimonial(0)"></button>
+                    <button class="w-3 h-3 rounded-full bg-gray-600 testimonial-dot" onclick="goToTestimonial(1)"></button>
+                    <button class="w-3 h-3 rounded-full bg-gray-600 testimonial-dot" onclick="goToTestimonial(2)"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="font-playfair text-4xl md:text-5xl font-bold text-center mb-16 gold-gradient fade-in" data-translate="contact-title">
+                İletişim
+            </h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <h3 class="font-playfair text-2xl font-bold mb-6 text-yellow-400" data-translate="contact-info-title">
+                        İletişim Bilgileri
+                    </h3>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-yellow-400 w-6"></i>
+                            <span class="ml-3" data-translate="contact-address">Esenyurt, İstanbul, Türkiye</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-yellow-400 w-6"></i>
+                            <span class="ml-3">+90 535 104 8440</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-yellow-400 w-6"></i>
+                            <span class="ml-3">info@vefagayrimenkul.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fab fa-whatsapp text-yellow-400 w-6"></i>
+                            <span class="ml-3">+90 535 104 8440</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Map Placeholder -->
+                    <div class="bg-gray-700 h-64 rounded-lg flex items-center justify-center">
+                        <div class="text-center">
+                            <i class="fas fa-map text-4xl text-yellow-400 mb-4"></i>
+                            <p class="text-gray-300" data-translate="map-placeholder">Google Maps Konumu</p>
+                            <p class="text-sm text-gray-400" data-translate="map-description">Esenyurt Ofis Lokasyonu</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <h3 class="font-playfair text-2xl font-bold mb-6 text-yellow-400" data-translate="contact-form-title">
+                        Bize Ulaşın
+                    </h3>
+                    <form class="space-y-4" onsubmit="handleContactForm(event)">
+                        <div>
+                            <input type="text" placeholder="Adınız Soyadınız" required 
+                                   class="w-full p-3 bg-gray-700 border border-gray-600 rounded focus:border-yellow-400 focus:outline-none"
+                                   data-translate-placeholder="form-name">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="E-posta Adresiniz" required 
+                                   class="w-full p-3 bg-gray-700 border border-gray-600 rounded focus:border-yellow-400 focus:outline-none"
+                                   data-translate-placeholder="form-email">
+                        </div>
+                        <div>
+                            <input type="tel" placeholder="Telefon Numaranız" required 
+                                   class="w-full p-3 bg-gray-700 border border-gray-600 rounded focus:border-yellow-400 focus:outline-none"
+                                   data-translate-placeholder="form-phone">
+                        </div>
+                        <div>
+                            <textarea placeholder="Mesajınız" rows="5" required 
+                                      class="w-full p-3 bg-gray-700 border border-gray-600 rounded focus:border-yellow-400 focus:outline-none resize-none"
+                                      data-translate-placeholder="form-message"></textarea>
+                        </div>
+                        <button type="submit" 
+                                class="w-full bg-gradient-to-r from-yellow-400 to-yellow-600 text-black py-3 rounded font-semibold hover:from-yellow-500 hover:to-yellow-700 transition-all duration-300"
+                                data-translate="form-submit">
+                            Mesaj Gönder
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8">
+        <div class="container mx-auto px-6 text-center">
+            <div class="font-playfair text-2xl font-bold gold-gradient mb-4">
+                Vefa Gayrimenkul
+            </div>
+            <p class="text-gray-400 mb-4" data-translate="footer-text">
+                © 2024 Vefa Gayrimenkul. Tüm hakları saklıdır.
+            </p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="text-gray-400 hover:text-yellow-400 transition-colors">
+                    <i class="fab fa-facebook text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-yellow-400 transition-colors">
+                    <i class="fab fa-instagram text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-yellow-400 transition-colors">
+                    <i class="fab fa-linkedin text-2xl"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-yellow-400 transition-colors">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/905351048440" target="_blank" rel="noopener noreferrer" class="whatsapp-float">
+        <i class="fab fa-whatsapp" style="margin-top: 16px;"></i>
+    </a>
+
+    <script>
+        // Language translations
+        const translations = {
+            tr: {
+                'nav-home': 'Ana Sayfa',
+                'nav-about': 'Hakkımızda',
+                'nav-services': 'Hizmetler',
+                'nav-listings': 'İlanlar',
+                'nav-contact': 'İletişim',
+                'hero-slogan': 'Yatırımda Güven, Evde Vefa',
+                'hero-description': 'Mohammed Çapar ile güvenilir emlak yatırımları ve profesyonel hizmet',
+                'hero-cta': 'Bizimle İletişime Geçin',
+                'about-title': 'Hakkımızda',
+                'about-name': 'Mohammed Çapar',
+                'about-description': 'Emlak sektöründe uzun yılların deneyimi ile müşterilerimize güvenilir ve profesyonel hizmet sunuyoruz. Yatırım odaklı yaklaşımımız ile her müşterimizin ihtiyaçlarına özel çözümler üretiyoruz.',
+                'about-stat1': 'Mutlu Müşteri',
+                'about-stat2': 'Yıl Deneyim',
+                'services-title': 'Hizmetlerimiz',
+                'service1-title': 'Emlak Satışı',
+                'service1-desc': 'Geniş portföyümüzden size en uygun gayrimenkul seçeneklerini sunuyoruz.',
+                'service2-title': 'Emlak Kiralama',
+                'service2-desc': 'Kısa ve uzun vadeli kiralama seçenekleri ile ihtiyaçlarınıza uygun çözümler.',
+                'service3-title': 'Yatırım Danışmanlığı',
+                'service3-desc': 'Uzman ekibimizle en karlı yatırım fırsatlarını değerlendirin.',
+                'listings-title': 'Öne Çıkan İlanlar',
+                'listing1-title': 'Lüks Daire - Beşiktaş',
+                'listing1-location': '📍 Beşiktaş, İstanbul',
+                'listing1-desc': 'Boğaz manzaralı, 3+1, 150m² lüks daire',
+                'listing2-title': 'Villa - Büyükçekmece',
+                'listing2-location': '📍 Büyükçekmece, İstanbul',
+                'listing2-desc': 'Bahçeli, 4+2, 250m² müstakil villa',
+                'listing3-title': 'Ticari Alan - Taksim',
+                'listing3-location': '📍 Taksim, İstanbul',
+                'listing3-desc': 'Ana cadde üzeri, 80m² ticari alan',
+                'listing-details': 'Detayları Gör',
+                'testimonials-title': 'Müşteri Yorumları',
+                'testimonial1-text': '"Mohammed Bey ile çalışmak gerçekten keyifliydi. Profesyonel yaklaşımı ve güvenilirliği sayesinde hayalimizin evini bulduk."',
+                'testimonial1-name': '- Ahmet Yılmaz',
+                'testimonial2-text': '"Yatırım danışmanlığı hizmeti mükemmeldi. Doğru yönlendirmeleri sayesinde karlı bir yatırım yaptım."',
+                'testimonial2-name': '- Fatma Demir',
+                'testimonial3-text': '"Kiralama sürecinde her aşamada yanımızda oldular. Hızlı ve güvenilir hizmet aldık."',
+                'testimonial3-name': '- Mehmet Özkan',
+                'contact-title': 'İletişim',
+                'contact-info-title': 'İletişim Bilgileri',
+                'contact-address': 'Beşiktaş, İstanbul, Türkiye',
+                'map-placeholder': 'Google Maps Konumu',
+                'map-description': 'Beşiktaş Ofis Lokasyonu',
+                'contact-form-title': 'Bize Ulaşın',
+                'form-name': 'Adınız Soyadınız',
+                'form-email': 'E-posta Adresiniz',
+                'form-phone': 'Telefon Numaranız',
+                'form-message': 'Mesajınız',
+                'form-submit': 'Mesaj Gönder',
+                'footer-text': '© 2024 Vefa Gayrimenkul. Tüm hakları saklıdır.'
+            },
+            fa: {
+                'nav-home': 'صفحه اصلی',
+                'nav-about': 'درباره ما',
+                'nav-services': 'خدمات',
+                'nav-listings': 'آگهی‌ها',
+                'nav-contact': 'تماس',
+                'hero-slogan': 'اعتماد در سرمایه‌گذاری، وفا در خانه',
+                'hero-description': 'سرمایه‌گذاری املاک قابل اعتماد و خدمات حرفه‌ای با محمد چاپار',
+                'hero-cta': 'با ما تماس بگیرید',
+                'about-title': 'درباره ما',
+                'about-name': 'محمد چاپار',
+                'about-description': 'با سال‌ها تجربه در صنعت املاک، خدمات قابل اعتماد و حرفه‌ای به مشتریان خود ارائه می‌دهیم. با رویکرد سرمایه‌گذاری محور، راه‌حل‌های ویژه برای نیازهای هر مشتری ایجاد می‌کنیم.',
+                'about-stat1': 'مشتری راضی',
+                'about-stat2': 'سال تجربه',
+                'services-title': 'خدمات ما',
+                'service1-title': 'فروش املاک',
+                'service1-desc': 'از پرتفولیوی گسترده ما، مناسب‌ترین گزینه‌های املاک را به شما ارائه می‌دهیم.',
+                'service2-title': 'اجاره املاک',
+                'service2-desc': 'گزینه‌های اجاره کوتاه و بلندمدت متناسب با نیازهای شما.',
+                'service3-title': 'مشاوره سرمایه‌گذاری',
+                'service3-desc': 'با تیم متخصص ما، سودآورترین فرصت‌های سرمایه‌گذاری را بررسی کنید.',
+                'listings-title': 'آگهی‌های ویژه',
+                'listing1-title': 'آپارتمان لوکس - بشیکتاش',
+                'listing1-location': '📍 بشیکتاش، استانبول',
+                'listing1-desc': 'آپارتمان لوکس با نمای تنگه، ۳+۱، ۱۵۰ متر مربع',
+                'listing2-title': 'ویلا - بویوکچکمجه',
+                'listing2-location': '📍 بویوکچکمجه، استانبول',
+                'listing2-desc': 'ویلا مستقل با باغ، ۴+۲، ۲۵۰ متر مربع',
+                'listing3-title': 'فضای تجاری - تکسیم',
+                'listing3-location': '📍 تکسیم، استانبول',
+                'listing3-desc': 'فضای تجاری روی خیابان اصلی، ۸۰ متر مربع',
+                'listing-details': 'مشاهده جزئیات',
+                'testimonials-title': 'نظرات مشتریان',
+                'testimonial1-text': '"کار کردن با آقای محمد واقعاً لذت‌بخش بود. به لطف رویکرد حرفه‌ای و قابل اعتمادش، خانه رویایی‌مان را پیدا کردیم."',
+                'testimonial1-name': '- احمد یلماز',
+                'testimonial2-text': '"خدمات مشاوره سرمایه‌گذاری عالی بود. به لطف راهنمایی‌های درست، سرمایه‌گذاری سودآوری انجام دادم."',
+                'testimonial2-name': '- فاطمه دمیر',
+                'testimonial3-text': '"در فرآیند اجاره در هر مرحله کنار ما بودند. خدمات سریع و قابل اعتمادی دریافت کردیم."',
+                'testimonial3-name': '- محمت اوزکان',
+                'contact-title': 'تماس',
+                'contact-info-title': 'اطلاعات تماس',
+                'contact-address': 'بشیکتاش، استانبول، ترکیه',
+                'map-placeholder': 'موقعیت گوگل مپ',
+                'map-description': 'موقعیت دفتر بشیکتاش',
+                'contact-form-title': 'با ما تماس بگیرید',
+                'form-name': 'نام و نام خانوادگی',
+                'form-email': 'آدرس ایمیل',
+                'form-phone': 'شماره تلفن',
+                'form-message': 'پیام شما',
+                'form-submit': 'ارسال پیام',
+                'footer-text': '© ۲۰۲۴ وفا گایریمنکول. تمام حقوق محفوظ است.'
+            },
+            ru: {
+                'nav-home': 'Главная',
+                'nav-about': 'О нас',
+                'nav-services': 'Услуги',
+                'nav-listings': 'Объявления',
+                'nav-contact': 'Контакты',
+                'hero-slogan': 'Доверие в инвестициях, верность в доме',
+                'hero-description': 'Надежные инвестиции в недвижимость и профессиональные услуги с Мохаммедом Чапаром',
+                'hero-cta': 'Свяжитесь с нами',
+                'about-title': 'О нас',
+                'about-name': 'Мохаммед Чапар',
+                'about-description': 'С многолетним опытом в сфере недвижимости мы предоставляем нашим клиентам надежные и профессиональные услуги. Наш инвестиционно-ориентированный подход создает индивидуальные решения для потребностей каждого клиента.',
+                'about-stat1': 'Довольных клиентов',
+                'about-stat2': 'Лет опыта',
+                'services-title': 'Наши услуги',
+                'service1-title': 'Продажа недвижимости',
+                'service1-desc': 'Из нашего обширного портфолио мы предлагаем вам наиболее подходящие варианты недвижимости.',
+                'service2-title': 'Аренда недвижимости',
+                'service2-desc': 'Краткосрочные и долгосрочные варианты аренды, подходящие для ваших потребностей.',
+                'service3-title': 'Инвестиционное консультирование',
+                'service3-desc': 'С нашей экспертной командой оцените самые прибыльные инвестиционные возможности.',
+                'listings-title': 'Рекомендуемые объявления',
+                'listing1-title': 'Роскошная квартира - Бешикташ',
+                'listing1-location': '📍 Бешикташ, Стамбул',
+                'listing1-desc': 'Роскошная квартира с видом на Босфор, 3+1, 150м²',
+                'listing2-title': 'Вилла - Бююкчекмедже',
+                'listing2-location': '📍 Бююкчекмедже, Стамбул',
+                'listing2-desc': 'Отдельная вилла с садом, 4+2, 250м²',
+                'listing3-title': 'Коммерческая площадь - Таксим',
+                'listing3-location': '📍 Таксим, Стамбул',
+                'listing3-desc': 'Коммерческая площадь на главной улице, 80м²',
+                'listing-details': 'Подробности',
+                'testimonials-title': 'Отзывы клиентов',
+                'testimonial1-text': '"Работать с господином Мохаммедом было действительно приятно. Благодаря его профессиональному подходу и надежности мы нашли дом нашей мечты."',
+                'testimonial1-name': '- Ахмет Йылмаз',
+                'testimonial2-text': '"Услуга инвестиционного консультирования была превосходной. Благодаря правильным рекомендациям я сделал прибыльную инвестицию."',
+                'testimonial2-name': '- Фатма Демир',
+                'testimonial3-text': '"В процессе аренды они были с нами на каждом этапе. Мы получили быстрое и надежное обслуживание."',
+                'testimonial3-name': '- Мехмет Озкан',
+                'contact-title': 'Контакты',
+                'contact-info-title': 'Контактная информация',
+                'contact-address': 'Бешикташ, Стамбул, Турция',
+                'map-placeholder': 'Местоположение Google Maps',
+                'map-description': 'Местоположение офиса в Бешикташе',
+                'contact-form-title': 'Свяжитесь с нами',
+                'form-name': 'Ваше имя и фамилия',
+                'form-email': 'Ваш email адрес',
+                'form-phone': 'Ваш номер телефона',
+                'form-message': 'Ваше сообщение',
+                'form-submit': 'Отправить сообщение',
+                'footer-text': '© 2024 Вефа Гайрименкул. Все права защищены.'
+            }
+        };
+
+        let currentLanguage = 'tr';
+        let currentTestimonial = 0;
+
+        // Language switching
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            const elements = document.querySelectorAll('[data-translate]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // Update placeholders
+            const placeholderElements = document.querySelectorAll('[data-translate-placeholder]');
+            placeholderElements.forEach(element => {
+                const key = element.getAttribute('data-translate-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+
+            // Update document title and meta
+            const titles = {
+                tr: 'Vefa Gayrimenkul - Yatırımda Güven, Evde Vefa',
+                fa: 'وفا گایریمنکول - اعتماد در سرمایه‌گذاری، وفا در خانه',
+                ru: 'Вефа Гайрименкул - Доверие в инвестициях, верность в доме'
+            };
+            document.title = titles[lang];
+            document.documentElement.lang = lang;
+        }
+
+        // Initialize language selector
+        document.getElementById('languageSelect').addEventListener('change', function() {
+            changeLanguage(this.value);
+        });
+
+        // Smooth scrolling
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Navigation links smooth scroll
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-black');
+                navbar.classList.remove('bg-black/90');
+            } else {
+                navbar.classList.add('bg-black/90');
+                navbar.classList.remove('bg-black');
+            }
+        });
+
+        // Fade in animation on scroll
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', handleScrollAnimations);
+        handleScrollAnimations(); // Run on load
+
+        // Testimonial carousel
+        function updateTestimonialCarousel() {
+            const track = document.getElementById('testimonialTrack');
+            const dots = document.querySelectorAll('.testimonial-dot');
+            
+            track.style.transform = `translateX(-${currentTestimonial * 100}%)`;
+            
+            dots.forEach((dot, index) => {
+                if (index === currentTestimonial) {
+                    dot.classList.add('bg-yellow-400');
+                    dot.classList.remove('bg-gray-600');
+                } else {
+                    dot.classList.add('bg-gray-600');
+                    dot.classList.remove('bg-yellow-400');
+                }
+            });
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % 3;
+            updateTestimonialCarousel();
+        }
+
+        function previousTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + 3) % 3;
+            updateTestimonialCarousel();
+        }
+
+        function goToTestimonial(index) {
+            currentTestimonial = index;
+            updateTestimonialCarousel();
+        }
+
+        // Auto-rotate testimonials
+        setInterval(nextTestimonial, 5000);
+
+        // Contact form handling
+        function handleContactForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const name = formData.get('name') || event.target.querySelector('input[type="text"]').value;
+            const email = formData.get('email') || event.target.querySelector('input[type="email"]').value;
+            const phone = formData.get('phone') || event.target.querySelector('input[type="tel"]').value;
+            const message = formData.get('message') || event.target.querySelector('textarea').value;
+            
+            // Show success message
+            const successMessages = {
+                tr: 'Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağız.',
+                fa: 'پیام شما با موفقیت ارسال شد! در اسرع وقت با شما تماس خواهیم گرفت.',
+                ru: 'Ваше сообщение успешно отправлено! Мы свяжемся с вами в ближайшее время.'
+            };
+            
+            alert(successMessages[currentLanguage]);
+            event.target.reset();
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            // Mobile menu functionality can be added here
+            console.log('Mobile menu clicked');
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            handleScrollAnimations();
+            updateTestimonialCarousel();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9829519bf19d9d61',t:'MTc1ODQ1NTE1Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
